@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dunder Mifflin Bookmark Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE3C8;
+    --ink:#2A2622;
+    --navy:#2B3A4A;
+    --stapler:#B23A2E;
+    --line:#c9bd9a;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:#4a4438;
+    font-family:'IBM Plex Sans',sans-serif;
+    color:var(--ink);
+  }
+
+  /* ---------- on-screen chrome (hidden on print) ---------- */
+  .intro{
+    max-width:800px;
+    margin:0 auto;
+    padding:48px 24px 8px;
+    color:#EDE3C8;
+  }
+  .intro h1{
+    font-family:'Special Elite',monospace;
+    font-size:28px;
+    letter-spacing:0.5px;
+    margin-bottom:4px;
+  }
+  .intro p{
+    font-size:14px;
+    line-height:1.6;
+    color:#cfc6ac;
+    max-width:640px;
+  }
+  .intro .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin:20px 0 36px;
+  }
+  .intro .steps div{
+    background:#3a352a;
+    border:1px solid #5c5540;
+    border-radius:4px;
+    padding:12px;
+    font-size:12.5px;
+    line-height:1.5;
+  }
+  .intro .steps b{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    color:#e7b04a;
+    font-size:11px;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+
+  .sheet-label{
+    max-width:800px;
+    margin:0 auto;
+    padding:8px 24px 0;
+    color:#EDE3C8;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    opacity:0.7;
+  }
+
+  /* ---------- print sheet ---------- */
+  .sheet{
+    width:8.5in;
+    min-height:11in;
+    margin:16px auto 40px;
+    background:#3a352a;
+    padding:0.75in 0.25in;
+    display:flex;
+    justify-content:center;
+    gap:0.1in;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  /* ---------- bookmark ---------- */
+  .bookmark{
+    width:2in;
+    height:7in;
+    position:relative;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(transparent, transparent 23px, rgba(43,58,74,0.05) 24px);
+    border:1px solid #d8cca6;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.05) inset;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  /* torn memo-pad top edge */
+  .bookmark::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:10px;
+    background:
+      radial-gradient(circle at 6px 5px, transparent 3px, var(--paper) 3.2px) ;
+    background-size:12px 10px;
+    background-repeat:repeat-x;
+    z-index:3;
+  }
+
+  .punch{
+    position:absolute;
+    top:16px;
+    left:50%;
+    transform:translateX(-50%);
+    width:11px;height:11px;
+    border-radius:50%;
+    background:#4a4438;
+    box-shadow:0 0 0 1.5px var(--line);
+    z-index:4;
+  }
+
+  .tab{
+    position:absolute;
+    top:0; left:0; bottom:0;
+    width:9px;
+  }
+  .tab-label{
+    position:absolute;
+    top:34px;
+    left:-38px;
+    width:100px;
+    text-align:center;
+    transform:rotate(-90deg);
+    transform-origin:left top;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:8.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#fff;
+    font-weight:600;
+  }
+
+  .card-content{
+    padding:34px 14px 12px 20px;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+  }
+
+  /* FRONT face */
+  .front .quote-mark{
+    font-family:'Special Elite',monospace;
+    font-size:34px;
+    line-height:0.4;
+    color:var(--stapler);
+    margin-bottom:10px;
+  }
+  .front .quote-text{
+    font-family:'Special Elite',monospace;
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--ink);
+    flex-grow:1;
+  }
+  .front .attribution{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.5px;
+    color:var(--navy);
+    border-top:1px dashed var(--line);
+    padding-top:8px;
+    margin-top:8px;
+  }
+  .front .stamp{
+    position:absolute;
+    bottom:14px;
+    right:12px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:7.5px;
+    letter-spacing:1px;
+    color:var(--line);
+    transform:rotate(-8deg);
+    border:1px solid var(--line);
+    padding:2px 5px;
+    border-radius:3px;
+    text-transform:uppercase;
+  }
+
+  /* BACK face */
+  .back .filed-under{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--stapler);
+    margin-bottom:2px;
+  }
+  .back .code{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:22px;
+    color:var(--navy);
+    margin-bottom:2px;
+  }
+  .back .ep-title{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:var(--ink);
+    margin-bottom:10px;
+    font-style:italic;
+  }
+  .back .icon{
+    width:34px;height:34px;
+    margin-bottom:10px;
+    opacity:0.85;
+  }
+  .back .desc{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:11px;
+    line-height:1.55;
+    color:#4a4438;
+    flex-grow:1;
+  }
+  .back .footer-line{
+    border-top:1px dashed var(--line);
+    margin-top:8px;
+    padding-top:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:8.5px;
+    color:var(--navy);
+    letter-spacing:0.5px;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .intro,.sheet-label{display:none;}
+    .sheet{
+      box-shadow:none;
+      margin:0;
+      background:#fff;
+      page-break-after:always;
+    }
+    .bookmark{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>&ldquo;Cult of the Office&rdquo; Bookmark Set</h1>
+  <p>Eight deep-cut quotes, color-coded by character, styled like an HR memo pad crossed with a card-catalog label. Fronts and backs print on separate sheets so there's zero duplex-alignment guesswork.</p>
+  <div class="steps">
+    <div><b>1 · Print</b>Print the two FRONT sheets (any paper, cardstock ideal — 65–110lb).</div>
+    <div><b>2 · Print</b>Feed fresh paper, print the two BACK sheets separately (not duplex).</div>
+    <div><b>3 · Cut</b>Cut out each 2×7in strip. Bookmark #1 on a front sheet pairs with bookmark #1 on a back sheet, same position.</div>
+    <div><b>4 · Join</b>Glue, double-sided tape, or run each pair through a laminator back-to-back. Punch the hole through both layers for ribbon.</div>
+  </div>
+</div>
+
+<div class="sheet-label">Sheet 1 of 4 — Fronts (bookmarks 1–4)</div>
+<div class="sheet" id="front-1">
+
+  <!-- FRONT 1 : CREED -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#8A8B4E;"><span class="tab-label">Creed</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">I've been involved in a number of cults, both as a leader and a follower.</div>
+      <div class="attribution">— CREED BRATTON</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+  <!-- FRONT 2 : STANLEY -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#2B3A4A;"><span class="tab-label">Stanley</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">I want to own a decommissioned lighthouse. And nobody knows I live there.</div>
+      <div class="attribution">— STANLEY HUDSON</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+  <!-- FRONT 3 : RYAN -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#C97B3D;"><span class="tab-label">Ryan</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">My cousin, Mufasa, was trampled to death by a pack of wildebeests.</div>
+      <div class="attribution">— RYAN HOWARD</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+  <!-- FRONT 4 : OSCAR -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#7A2E2E;"><span class="tab-label">Oscar</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">Where would Catholicism be without the popes?</div>
+      <div class="attribution">— OSCAR MARTINEZ</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+</div>
+
+<div class="sheet-label">Sheet 2 of 4 — Fronts (bookmarks 5–8)</div>
+<div class="sheet" id="front-2">
+
+  <!-- FRONT 5 : KEVIN -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#B23A2E;"><span class="tab-label">Kevin</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">I'm up the night before, pressing garlic and dicing whole tomatoes. I toast my own ancho chilies.</div>
+      <div class="attribution">— KEVIN MALONE</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+  <!-- FRONT 6 : DWIGHT -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#A9762F;"><span class="tab-label">Dwight</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">I'm fast. Somewhere between a snake and a mongoose. And a panther.</div>
+      <div class="attribution">— DWIGHT SCHRUTE</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+  <!-- FRONT 7 : ANDY -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#5B7B8C;"><span class="tab-label">Andy</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">Sorry I annoyed you with my friendship.</div>
+      <div class="attribution">— ANDY BERNARD</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+  <!-- FRONT 8 : KELLY -->
+  <div class="bookmark front">
+    <div class="punch"></div>
+    <div class="tab" style="background:#D6558C;"><span class="tab-label">Kelly</span></div>
+    <div class="card-content">
+      <div class="quote-mark">&ldquo;</div>
+      <div class="quote-text">Sometimes I get so bored I just want to scream, and then sometimes I actually do scream.</div>
+      <div class="attribution">— KELLY KAPOOR</div>
+    </div>
+    <div class="stamp">verified fan</div>
+  </div>
+
+</div>
+
+<div class="sheet-label">Sheet 3 of 4 — Backs (bookmarks 1–4, same order as front sheet 1)</div>
+<div class="sheet" id="back-1">
+
+  <!-- BACK 1 : CREED -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#8A8B4E;"><span class="tab-label">Creed</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S04E01</div>
+      <div class="ep-title">"Fun Run"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8A8B4E" stroke-width="1.6"><path d="M12 2a6 6 0 0 1 0 12 4 4 0 0 0 0 8"/><circle cx="12" cy="8" r="1.4" fill="#8A8B4E" stroke="none"/></svg>
+      <div class="desc">Michael organizes a charity 5K after hitting Meredith with his car. Somewhere between mile one and the finish line, Creed volunteers this completely unprompted piece of his backstory.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+  <!-- BACK 2 : STANLEY -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#2B3A4A;"><span class="tab-label">Stanley</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S07E09</div>
+      <div class="ep-title">"WUPHF.com"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#2B3A4A" stroke-width="1.6"><path d="M9 21V9l3-6 3 6v12"/><path d="M9 21h6M6 21h12M3 12h2M19 12h2M5 8h2M17 8h2"/></svg>
+      <div class="desc">Amid the WUPHF launch chaos, Stanley is asked what he actually wants out of life. What follows is the most specific, least MLK-adjacent dream ever pitched in a conference room.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+  <!-- BACK 3 : RYAN -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#C97B3D;"><span class="tab-label">Ryan</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S03E04</div>
+      <div class="ep-title">"Grief Counseling"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#C97B3D" stroke-width="1.6"><path d="M4 18c2-4 4-4 6-4M14 18c2-4 4-4 6-4M2 14c3-6 8-8 10-8s7 2 10 8"/></svg>
+      <div class="desc">Michael turns a dead-bird incident into a full grief-counseling circle. When the ball lands with Ryan, he offers up his cousin Mufasa's tragic safari ending, completely deadpan.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+  <!-- BACK 4 : OSCAR -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#7A2E2E;"><span class="tab-label">Oscar</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S06E03</div>
+      <div class="ep-title">"The Promotion"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#7A2E2E" stroke-width="1.6"><path d="M12 3l2 4h5l-4 3 1.5 5L12 12l-4.5 3L9 10 5 7h5z"/></svg>
+      <div class="desc">Michael and Jim try out co-management. Oscar, asked for his professional opinion, instead builds an airtight historical case for why every system of power needs two people running it.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sheet-label">Sheet 4 of 4 — Backs (bookmarks 5–8, same order as front sheet 2)</div>
+<div class="sheet" id="back-2">
+
+  <!-- BACK 5 : KEVIN -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#B23A2E;"><span class="tab-label">Kevin</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S05E24</div>
+      <div class="ep-title">"Casual Friday"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#B23A2E" stroke-width="1.6"><path d="M4 12a8 4 0 0 0 16 0v3a8 4 0 0 1-16 0z"/><path d="M9 6c0-1.5 1-2 1-3M14 6c0-1.5 1-2 1-3"/></svg>
+      <div class="desc">The cold open, in full: Kevin lovingly narrates his once-a-year chili recipe on the walk in from the parking lot. It does not survive the trip to the break room.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+  <!-- BACK 6 : DWIGHT -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#A9762F;"><span class="tab-label">Dwight</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S03E08</div>
+      <div class="ep-title">"The Merger"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#A9762F" stroke-width="1.6"><path d="M3 16c4 2 6-4 9-4s5 5 9 3" /><circle cx="19" cy="9" r="1.3" fill="#A9762F" stroke="none"/></svg>
+      <div class="desc">Toby casually mentions winning a race. Dwight cannot let this stand, and demands Pam time him running laps around the building — with a digital thermometer, since that's all she has on hand.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+  <!-- BACK 7 : ANDY -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#5B7B8C;"><span class="tab-label">Andy</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S03E13</div>
+      <div class="ep-title">"The Return"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#5B7B8C" stroke-width="1.6"><path d="M4 12l4-3-1 4 5-2-2 5 6-1-3 4"/></svg>
+      <div class="desc">Michael finally snaps at Andy's relentless weekend-plan pitching. Andy's wounded, overly formal comeback is followed almost immediately by a hole punched clean through the wall.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+  <!-- BACK 8 : KELLY -->
+  <div class="bookmark back">
+    <div class="punch"></div>
+    <div class="tab" style="background:#D6558C;"><span class="tab-label">Kelly</span></div>
+    <div class="card-content">
+      <div class="filed-under">Filed under</div>
+      <div class="code">S08E16</div>
+      <div class="ep-title">"After Hours"</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#D6558C" stroke-width="1.6"><path d="M4 5h16v9H9l-3 3v-3H4z"/><path d="M11 8v3M11 13.2v.1" stroke-width="2"/></svg>
+      <div class="desc">During a hotel-conference-night love-quadrangle meltdown, Kelly steps back to offer this completely unbothered piece of self-awareness about her own emotional range.</div>
+      <div class="footer-line"><span>Dunder Mifflin</span><span>Scranton, PA</span></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

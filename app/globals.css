@@ -1,0 +1,81 @@
+:root {
+  --paper: #ede3c8;
+  --ink: #2a2622;
+  --navy: #2b3a4a;
+  --stapler: #b23a2e;
+  --line: #c9bd9a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #4a4438;
+  background-image: radial-gradient(circle at 20% 10%, #57503f 0%, #4a4438 55%);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+.intro h1 {
+  font-family: var(--font-display), monospace;
+  font-size: clamp(24px, 3.5vw, 30px);
+  letter-spacing: 0.5px;
+  margin: 0 0 6px;
+  color: #ede3c8;
+}
+
+.intro p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cfc6ac;
+  max-width: 640px;
+  margin: 0 0 28px;
+}
+
+.intro .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0 0 44px;
+}
+
+.intro .steps div {
+  background: #3a352a;
+  border: 1px solid #5c5540;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #cfc6ac;
+}
+
+.intro .steps b {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  color: #e7b04a;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding-top: 12px;
+}
