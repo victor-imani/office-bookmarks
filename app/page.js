@@ -7,9 +7,10 @@ export default function Home() {
       <div className="intro">
         <h1>&ldquo;Cult of the Office&rdquo; Bookmark Set</h1>
         <p>
-          Eight deep-cut quotes, color-coded by character, styled like an HR memo pad
-          crossed with a card-catalog label. Click (or tap) any bookmark to flip it
-          over and see which episode it's filed under — no scrolling required.
+          Eight deep-cut quotes, filed and color-coded by employee for your convenience. 
+          Styled like an HR memo pad that had an unfortunate one-night stand with a card-catalog label. 
+          Click (or tap) any bookmark to flip it over and see which episode it's filed under — 
+          Human Resources cannot be held responsible for what you find there.
         </p>
         <div className="steps">
           <div>
